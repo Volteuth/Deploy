@@ -1,0 +1,18 @@
+--- ./config.def.h	2026-01-30 13:19:28.660280483 +0300
++++ ./config.def.h.new	2026-06-05 21:14:37.503059903 +0300
+@@ -7,11 +7,11 @@
+ static const int topbar             = 1;        /* 0 means bottom bar */
+ static const char *fonts[]          = { "monospace:size=10" };
+ static const char dmenufont[]       = "monospace:size=10";
+-static const char col_gray1[]       = "#222222";
+-static const char col_gray2[]       = "#444444";
+-static const char col_gray3[]       = "#bbbbbb";
++static const char col_gray1[]       = "#1A1B26";
++static const char col_gray2[]       = "#282c34";
++static const char col_gray3[]       = "#d7d7d7";
+ static const char col_gray4[]       = "#eeeeee";
+-static const char col_cyan[]        = "#005577";
++static const char col_cyan[]        = "#725f8f";
+ static const char *colors[][3]      = {
+ 	/*               fg         bg         border   */
+ 	[SchemeNorm] = { col_gray3, col_gray1, col_gray2 },

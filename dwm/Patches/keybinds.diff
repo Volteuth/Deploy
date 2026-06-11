@@ -1,0 +1,74 @@
+--- config.def.h	2026-06-11 07:08:51.423832952 +0300
++++ config.def.h.new	2026-06-11 07:11:07.278797414 +0300
+@@ -28,7 +28,7 @@
+ 	 */
+ 	/* class      instance    title       tags mask     isfloating   monitor */
+ 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
+-	{ "Firefox",  NULL,       NULL,       1 << 8,       0,           -1 },
++	{ "Chromium",  NULL,       NULL,       1 << 8,       0,           -1 },
+ };
+ 
+ /* layout(s) */
+@@ -46,7 +46,7 @@
+ };
+ 
+ /* key definitions */
+-#define MODKEY Mod1Mask
++#define MODKEY Mod4Mask
+ #define TAGKEYS(KEY,TAG) \
+ 	{ MODKEY,                       KEY,      view,           {.ui = 1 << TAG} }, \
+ 	{ MODKEY|ControlMask,           KEY,      toggleview,     {.ui = 1 << TAG} }, \
+@@ -60,25 +60,40 @@
+ static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
+ static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
+ static const char *termcmd[]  = { "st", NULL };
++static const char *browser[]  = { "chromium", NULL };
++
++/* Define the command with the -e flag for reliable color rendering */
++static const char *nnncmd[] = { "st", "-e", "nnn", "-e", NULL };
+ 
+ static const Key keys[] = {
+ 	/* modifier                     key        function        argument */
+-	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
+-	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = termcmd } },
+-	{ MODKEY,                       XK_b,      togglebar,      {0} },
++	{ MODKEY,                       XK_space,  spawn,          {.v = dmenucmd } },
++	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
++	{ MODKEY,                       XK_b,      spawn,          {.v = browser } },
++	{ MODKEY,                       XK_e,      spawn,          {.v = nnncmd } },
++	{ MODKEY|ShiftMask,             XK_v,      spawn,          SHCMD("st -e nmtui") },
++	{ MODKEY|ShiftMask,             XK_m,      spawn,          SHCMD("st -e alsamixer") },
++	{ MODKEY,                       XK_m,      spawn,          {.v = (const char*[]){ "amixer","set","Master", "toggle", NULL } }},
++	{ MODKEY,                       XK_Right,  spawn,          {.v = (const char*[]){ "amixer","set","Master","5%+","umute",NULL}}},
++	{ MODKEY,                       XK_Left,   spawn,          {.v = (const char*[]){ "amixer","set","Master","5%-","umute",NULL}}},
++	{ MODKEY,                       XK_Up,     spawn,          {.v = (const char*[]){ "lux","-a","5%",NULL}}},
++	{ MODKEY,                       XK_Down,   spawn,          {.v = (const char*[]){ "lux","-s","5%",NULL}}},
++	{ 0,                            XK_Print,  spawn,          {.v = (const char*[]){ "scrot",NULL}}},
++	{ MODKEY,                       XK_Print,  spawn,          {.v = (const char*[]){ "scrot","-s",NULL}}},
++	{ MODKEY,                       XK_o,      togglebar,      {0} },
+ 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
+ 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
+ 	{ MODKEY,                       XK_i,      incnmaster,     {.i = +1 } },
+ 	{ MODKEY,                       XK_d,      incnmaster,     {.i = -1 } },
+ 	{ MODKEY,                       XK_h,      setmfact,       {.f = -0.05} },
+ 	{ MODKEY,                       XK_l,      setmfact,       {.f = +0.05} },
+-	{ MODKEY,                       XK_Return, zoom,           {0} },
++	{ MODKEY,                       XK_c,      zoom,           {0} },
+ 	{ MODKEY,                       XK_Tab,    view,           {0} },
+-	{ MODKEY|ShiftMask,             XK_c,      killclient,     {0} },
++	{ MODKEY,                       XK_w,      killclient,     {0} },
++	{ MODKEY,                       XK_p,      setlayout,      {0} },
+ 	{ MODKEY,                       XK_t,      setlayout,      {.v = &layouts[0]} },
+-	{ MODKEY,                       XK_f,      setlayout,      {.v = &layouts[1]} },
+-	{ MODKEY,                       XK_m,      setlayout,      {.v = &layouts[2]} },
+-	{ MODKEY,                       XK_space,  setlayout,      {0} },
++	{ MODKEY|ShiftMask,             XK_f,      setlayout,      {.v = &layouts[1]} },
++	{ MODKEY,                       XK_f,      setlayout,      {.v = &layouts[2]} },
+ 	{ MODKEY|ShiftMask,             XK_space,  togglefloating, {0} },
+ 	{ MODKEY,                       XK_0,      view,           {.ui = ~0 } },
+ 	{ MODKEY|ShiftMask,             XK_0,      tag,            {.ui = ~0 } },
+@@ -114,4 +129,3 @@
+ 	{ ClkTagBar,            MODKEY,         Button1,        tag,            {0} },
+ 	{ ClkTagBar,            MODKEY,         Button3,        toggletag,      {0} },
+ };
+-

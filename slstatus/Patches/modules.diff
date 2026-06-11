@@ -1,0 +1,17 @@
+--- config.def.h	2025-04-30 06:02:03.000000000 +0300
++++ config.def.h.new	2026-06-09 21:15:59.434777207 +0300
+@@ -66,5 +66,13 @@
+  */
+ static const struct arg args[] = {
+ 	/* function format          argument */
+-	{ datetime, "%s",           "%F %T" },
++
++	{run_command, "|/%s| ", "df -h | awk '{print $5}'  | head -n5 | tail -n1 " },
++	{ cpu_perc,    "|[C]%s%| "  ,                NULL  },
++	{ ram_perc,    "|[R]%s%| "  ,               NULL   },
++	{run_command, "|[L]%s| ",                 "lux -G" },
++	{run_command, "|[V]%s| ", "amixer sget Master | tail -1 | awk '{print $5 }' | sed 's@\\(\\[\\|\\]\\)@@g'" },
++	{ battery_perc,    "|[B]%s%| "  ,            "BAT0" },
++	{ datetime,     "%s",            "%d.%m.%y %R" },
++
+ };
